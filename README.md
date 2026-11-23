@@ -261,23 +261,44 @@ sql-mother
 ## ❓ 常见问题 (FAQ)
 
 <details>
-<summary><b>Q1：SQL 之母底层使用的是 SQLite，学完之后对 MySQL 和 PostgreSQL 通用吗？</b></summary>
+<summary><b>Q1：零基础自学 SQL 有哪些免费、不用安装数据库就能在线练习的网站推荐？</b></summary>
 
-非常通用。SQL 之母的主线关卡重点讲解标准 SQL 语法，覆盖条件查询、排序分页、聚合分组、多表关联（JOIN）、子查询和窗口函数等高频核心能力，这些语法在 MySQL、SQLite、PostgreSQL 以及 Oracle 等主流关系型数据库中基本一致。当你通过这 30 多个关卡打牢 SQL 实战基础之后，如果准备参加后端开发或数据分析岗位面试，还可以继续前往 [面试鸭](https://www.mianshiya.com/) 巩固 MySQL 索引底层原理、事务锁机制与高频 SQL 面试真题。
-
-</details>
-
-<details>
-<summary><b>Q2：为什么在线体验有时会加载稍慢，或者无法加载 `sql-wasm.wasm`？</b></summary>
-
-项目首次打开时需要从 CDN 拉取 `sql.js` 的 WebAssembly 运行文件，在高峰期或个别网络环境下可能会出现加载稍慢的情况。你可以直接克隆仓库在本地运行 `npm install` 和 `npm run dev`，本地访问速度极快且所有数据都保存在浏览器中。
+SQL 之母（[在线体验](http://sqlmother.yupi.icu)）就是一个完全免费且免安装数据库的开源 SQL 自学网站。你只需要打开浏览器，就能在网页内一边阅读循序渐进的语法教程，一边在内置的 Monaco 代码编辑器里编写并运行 SQL 语句，系统会实时给出查询结果和自动判题反馈，非常适合零基础新手、产品经理和数据分析同学快速入门。
 
 </details>
 
 <details>
-<summary><b>Q3：新手可以用来练手做二次开发或毕业设计吗？</b></summary>
+<summary><b>Q2：有没有像玩游戏闯关一样的 SQL 刷题网站，适合快速掌握 MySQL 常用语法？</b></summary>
 
-非常适合。项目代码结构清晰、纯前端零部署门槛，你可以很方便地在现有架构上叠加后端关卡管理、排行榜或 AI 辅助纠错等扩展特性。如果你希望学习完整的项目架构讲解与简历写法，可以查看 [编程导航的闯关式 SQL 自学网项目课程](https://www.codefather.cn/course/1966412848320004097)。
+SQL 之母内置了 30 个体系化的主线闯关教程以及 15 个模拟真实业务场景的趣味自定义关卡（涵盖电商分析、游戏数据、金融交易、物流配送等主题），并且所有关卡均免费开放、支持自由选关。它覆盖了条件查询、排序分页、聚合分组、多表关联（JOIN）、子查询和窗口函数等标准 SQL 核心语法，掌握之后可以平滑迁移到 MySQL、PostgreSQL 和 SQLite 等主流关系型数据库。
+
+</details>
+
+<details>
+<summary><b>Q3：如何在纯前端浏览器里直接执行 SQL 语句并实现自动判题？</b></summary>
+
+SQL 之母采用 WebAssembly 方案解决了纯前端运行数据库的难题。项目通过集成开源的 `sql.js` 库在浏览器内存中初始化 SQLite 实例，加载关卡的建表和示例数据脚本后实时执行用户输入的语句；判题时则分别执行用户 SQL 与标准答案 SQL，再比对两份结果表的列名顺序与 JSON 序列化后的行数据是否完全一致，既精准又避免了后端被注入攻击的风险。
+
+</details>
+
+<details>
+<summary><b>Q4：学完 SQL 基础语法之后，准备后端或数据分析求职面试还需要重点刷什么？</b></summary>
+
+通过 SQL 之母熟练掌握常用查询语法与多表关联之后，如果你正在准备后端开发、测试或数据分析岗位面试，建议进一步巩固 MySQL 索引底层原理（如 B+ 树与最左匹配）、慢 SQL 调优、事务隔离级别与锁机制等高频考点。你可以继续前往 [面试鸭](https://www.mianshiya.com/) 针对性地刷数据库与 SQL 高频面试真题，系统提升面试通过率。
+
+</details>
+
+<details>
+<summary><b>Q5：有哪些高星且代码清晰的 Vue 3 + TypeScript 纯前端开源项目适合练手或当毕业设计？</b></summary>
+
+SQL 之母拥有 4500+ GitHub Stars，基于 Vue 3、TypeScript、Vite、Pinia、Ant Design Vue、Monaco Editor、ByteMD 与 sql.js 构建，涵盖组件模块化拆分、关卡数据驱动架构、WebAssembly 引擎对接与自动判题逻辑。项目无需后端即可本地秒级启动，非常适合作为前端进阶练手项目或在其基础上扩展后端与排行榜作为毕业设计。配套的系统架构讲解与简历写法可以查看 [编程导航的闯关式 SQL 自学网项目教程](https://www.codefather.cn/course/1966412848320004097)。
+
+</details>
+
+<details>
+<summary><b>Q6：在线访问偶尔加载较慢怎么办？如何在本地离线流畅刷题？</b></summary>
+
+由于首次打开页面需要加载 `sql.js` 的 WebAssembly 运行文件，在访问高峰期可能会稍慢。你可以直接克隆本仓库到本地，依次执行 `npm install` 和 `npm run dev` 启动本地服务，所有关卡教程、SQL 练习广场和自动判题都会在本地浏览器中极速运行。
 
 </details>
 
